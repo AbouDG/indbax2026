@@ -45,6 +45,7 @@ Sur ce PC, `LLM_URL`, `LLM_KEY`, `LLM_MODEL` (`muse-glimmer`) et `MAX_CONTEXTE` 
 - `evaluer.py` compare `article` et `statut` mot pour mot avec `articles.jsonl` (`"1"`, pas `"premier"`). Les questions avec `article` vide sont sautées.
 - Les scripts appellent `sys.stdout.reconfigure(encoding="utf-8")` pour que les accents s'affichent dans la console Windows. Garder cet appel dans tout nouveau script qui affiche du texte.
 - Gradio 6.34 : `theme` et `css` se donnent à `demo.launch()`, pas à `gr.Blocks()`. Les polices doivent être des `gr.themes.Font(...)`, pas du texte (sinon plantage au lancement). Pas de `GoogleFont` : tout reste local.
+- Le style de `app.py` vise aussi des classes internes du Chatbot de Gradio 6.34 (`.placeholder-content`, `.examples`, `button.example`, `.example-text`). Après une mise à jour de Gradio, vérifier l'accueil du chat (cartes d'exemples). L'avatar de l'assistant est `assets/assistant.svg`.
 - La page sert les PDF de `documents/` (via `allowed_paths`) pour les liens « Ouvrir le PDF à la page N ». Pour tester la page sans navigateur : `gradio_client`, `Client("http://127.0.0.1:7860/").predict(question, [], False, api_name="/envoyer")`.
 - `mcp_server.py` : stdout est réservé au protocole MCP, donc rien ne doit s'afficher sur stdout.
 
