@@ -1,0 +1,6 @@
+pypdfium2
+fastembed
+faiss-cpu
+rank-bm25
+openai
+gradio
