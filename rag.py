@@ -15,11 +15,16 @@ VIDES = set("le la les un une des de du d l et ou a au aux en est ce que qui que
 
 
 # Les lois écrivent les mots en entier : on ajoute le sens du sigle à la question.
-SIGLES = {"cdd": "contrat de travail à durée déterminée", "cdi": "contrat de travail à durée indéterminée"}
+SIGLES = {
+    "cdd": "contrat de travail à durée déterminée",
+    "cdi": "contrat de travail à durée indéterminée",
+    "tva": "taxe sur la valeur ajoutée",
+    "cgi": "code général des impôts",
+}
 
 
 def developper(question):
-    return re.sub(r"\b(CDD|CDI)\b", lambda m: f"{m.group(0)} ({SIGLES[m.group(0).lower()]})", question, flags=re.I)
+    return re.sub(r"\b(CDD|CDI|TVA|CGI)\b", lambda m: f"{m.group(0)} ({SIGLES[m.group(0).lower()]})", question, flags=re.I)
 
 
 def mots(t):

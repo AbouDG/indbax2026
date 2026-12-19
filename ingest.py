@@ -13,12 +13,14 @@ SORTIE = DOSSIER / "data" / "articles.jsonl"
 # Un renvoi dans une phrase (« Article 12 du présent code ») est suivi d'une minuscule : ignoré.
 DEBUT = re.compile(
     r"(?m)^[ \t]*((?:Article|ARTICLE|Art\.)\s*"
-    r"(premier|1er|L\.?\s*\d+(?:\s*(?:bis|ter))?|\d+(?:\s*(?:bis|ter))?))"
+    r"([Pp]remier|1er|L\.?\s*\d+(?:\s*(?:bis|ter))?|\d+(?:\s*(?:bis|ter))?))"
     r"(?=\s*[.\-–—:(’']|\s+[A-ZÀ-ÖØ-Þ]|[ \t]*$)")
 ENTETES = re.compile(
-    r"(?im)^.*(?:JOURNAL OFFICIEL DE LA REPUBLIQUE|www\.droit-afrique|Code du travail\s+\d+/\d+).*$")
+    r"(?im)^.*(?:JOURNAL OFFICIEL DE LA REPUBLIQUE|www\.droit-afrique|Code du travail\s+\d+/\d+|page\s+\d+/\d+).*$")
 # Code de la famille : « Sénégalais » en haut de page, « CODE DE LA FAMILLE » + numéro en bas
-BANDEAUX = re.compile(r"\A\s*Sénégalais[ \t]*\n|CODE DE LA FAMILLE[ \t]*\n\s*\d+\s*\Z")
+# CGI 2025 : « SENEGAL – CGI annoté Janvier 2025 » + numéro en haut de page
+BANDEAUX = re.compile(
+    r"\A\s*(?:Sénégalais[ \t]*\n|SENEGAL\s*[–-]\s*CGI[^\n]*\n\s*\d+\s*\n)|CODE DE LA FAMILLE[ \t]*\n\s*\d+\s*\Z")
 
 
 def nettoyer(t):
@@ -31,7 +33,7 @@ def nettoyer(t):
 
 def numero(brut):
     n = re.sub(r"\s+", " ", brut).strip()
-    if n in ("premier", "1er"):
+    if n.lower() in ("premier", "1er"):
         return "1"
     return re.sub(r"^L\.?\s*", "L.", n)
 
